@@ -1,0 +1,16 @@
+services:
+  keyword-watch:
+    build: .
+    container_name: keyword-watch
+    restart: unless-stopped
+    ports:
+      - "8140:8000"
+    environment:
+      - SCAN_INTERVAL=900
+      # Optionnel : URL d'une instance SearXNG (ex: http://searxng:8080)
+      - SEARXNG_URL=
+    volumes:
+      - keyword_data:/data
+
+volumes:
+  keyword_data:
